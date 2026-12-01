@@ -57,10 +57,6 @@ namespace DmcKbmMod
         public const uint RIM_TYPEMOUSE = 0;
         public const ushort MOUSE_MOVE_ABSOLUTE = 0x01;
 
-        public const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
-        public const uint TOKEN_QUERY = 0x0008;
-        public const int TokenElevation = 20;
-
         public delegate IntPtr LowLevelHookProc(int nCode, IntPtr wParam, IntPtr lParam);
 
         [StructLayout(LayoutKind.Sequential)]
@@ -243,21 +239,6 @@ namespace DmcKbmMod
         [DllImport("user32.dll")]
         public static extern bool SetProcessDPIAware();
 
-        [DllImport("kernel32.dll", SetLastError = true)]
-        public static extern IntPtr OpenProcess(uint processAccess, bool bInheritHandle, uint processId);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool CloseHandle(IntPtr hObject);
-
-        [DllImport("advapi32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool OpenProcessToken(IntPtr ProcessHandle, uint DesiredAccess, out IntPtr TokenHandle);
-
-        [DllImport("advapi32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool GetTokenInformation(IntPtr TokenHandle, int TokenInformationClass, out uint TokenInformation, uint TokenInformationLength, out uint ReturnLength);
-
         public static bool IsCurrentProcessAdmin()
         {
             try
@@ -271,39 +252,6 @@ namespace DmcKbmMod
             catch
             {
                 return false;
-            }
-        }
-
-        public static bool IsProcessElevated(uint pid)
-        {
-            IntPtr hProc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
-            if (hProc == IntPtr.Zero)
-            {
-                // Access denied usually means the target process is elevated while we are not.
-                int err = Marshal.GetLastWin32Error();
-                return err == 5; // ERROR_ACCESS_DENIED
-            }
-            try
-            {
-                IntPtr hToken;
-                if (!OpenProcessToken(hProc, TOKEN_QUERY, out hToken))
-                    return false;
-                try
-                {
-                    uint elevation = 0;
-                    uint len = 0;
-                    if (GetTokenInformation(hToken, TokenElevation, out elevation, sizeof(uint), out len))
-                        return elevation != 0;
-                    return false;
-                }
-                finally
-                {
-                    CloseHandle(hToken);
-                }
-            }
-            finally
-            {
-                CloseHandle(hProc);
             }
         }
 

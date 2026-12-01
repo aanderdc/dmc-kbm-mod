@@ -289,10 +289,8 @@ namespace DmcKbmMod
             }
 
             bool elevMismatch = false;
-            if (matched != null && !_isAdmin)
-            {
-                elevMismatch = NativeInput.IsProcessElevated(pid);
-            }
+            // Avoid OpenProcess/OpenProcessToken cross-process inspection (reduces AV false positives).
+            // Users running games elevated can use the always-available "Run as Admin" button in the UI.
 
             if (matched != null)
             {

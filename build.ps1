@@ -8,7 +8,10 @@ if (-not (Test-Path $csc)) {
 }
 
 $outExe = Join-Path $projectDir "DMC_KBM_Mod.exe"
+$manifest = Join-Path $projectDir "app.manifest"
+$iconFile = Join-Path $projectDir "app.ico"
 $sources = @(
+    (Join-Path $projectDir "src\AssemblyInfo.cs"),
     (Join-Path $projectDir "src\NativeInput.cs"),
     (Join-Path $projectDir "src\Localization.cs"),
     (Join-Path $projectDir "src\ConfigModel.cs"),
@@ -20,17 +23,25 @@ $sources = @(
 
 Write-Host "Compilando DMC_KBM_Mod.exe..." -ForegroundColor Cyan
 
-& $csc `
-    /nologo `
-    /target:winexe `
-    /platform:anycpu `
-    /optimize+ `
-    /out:$outExe `
-    /reference:System.dll `
-    /reference:System.Core.dll `
-    /reference:System.Drawing.dll `
-    /reference:System.Windows.Forms.dll `
-    @sources
+$cscArgs = @(
+    "/nologo",
+    "/target:winexe",
+    "/platform:anycpu",
+    "/optimize+",
+    "/debug-",
+    "/win32manifest:$manifest",
+    "/out:$outExe",
+    "/reference:System.dll",
+    "/reference:System.Core.dll",
+    "/reference:System.Drawing.dll",
+    "/reference:System.Windows.Forms.dll"
+)
+if (Test-Path $iconFile) {
+    $cscArgs += "/win32icon:$iconFile"
+}
+$cscArgs += $sources
+
+& $csc @cscArgs
 
 if ($LASTEXITCODE -ne 0) {
     throw "Error de compilación (código $LASTEXITCODE)."

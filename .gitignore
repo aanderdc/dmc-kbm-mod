@@ -2,8 +2,10 @@
 *.pdb
 *.user
 *.suo
+*.zip
 bin/
 obj/
 .vs/
 dmc_kbm_config.ini
 DMC_KBM_Mod.exe
+steam_guide_cover.jpg
