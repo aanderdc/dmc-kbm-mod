@@ -57,6 +57,16 @@ Movement (`W, A, S, D`) and Dante's Styles (`1, 2, 3, 4` in DMC4 / DDMK) pass th
 
 ---
 
+## Two Editions Included
+
+1. **AutoHotkey v2 Plain-Text Edition (`ahk/DMC_KBM_Mod.ahk`)** — *Main File on Nexus Mods (0 compiled binaries, 0/67 VirusTotal)*:
+   - Requires official [AutoHotkey v2](https://www.autohotkey.com/), then double-click `DMC_KBM_Mod.ahk`.
+   - Includes dark EN/ES GUI, `F2` DMC5/Classic preset switch, `WM_INPUT` mouse camera, DirectInput scan codes, and tray menu.
+2. **Standalone C# Portable Edition (`DMC_KBM_Mod.exe`)** — *Available on [GitHub Releases](https://github.com/aanderdc/dmc-kbm-mod/releases)*:
+   - Zero external installs required (uses built-in Windows .NET Framework 4), includes live binding editor & built-in Live Tester, or compile locally from source with `build.ps1`.
+
+---
+
 ## Usage
 
 1. Download **`DMC_KBM_Mod.exe`** from [Releases](https://github.com/aanderdc/dmc-kbm-mod/releases) and run it (no installation needed).
